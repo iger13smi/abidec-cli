@@ -1,0 +1,9 @@
+[package]
+name = "abidec-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["Lukas N."]
+description = "Static ABI decoder for fixed-width return data"
+license = "MIT"
+
+[dependencies]
