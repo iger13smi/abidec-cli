@@ -35,3 +35,25 @@ fn run(args: &[String]) -> Result<String, DecodeError> {
         .collect::<Vec<_>>()
         .join("\n"))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn run_decodes_two_words() {
+        let args = vec![
+            "uint256,address".to_string(),
+            "0x000000000000000000000000000000000000000000000000000000000000002a0000000000000000000000001111111111111111111111111111111111111111".to_string(),
+        ];
+        let output = run(&args).unwrap();
+        assert!(output.starts_with("uint256=0x"));
+        assert!(output.contains("address=0x1111111111111111111111111111111111111111"));
+    }
+
+    #[test]
+    fn run_requires_two_args() {
+        let error = run(&[]).unwrap_err();
+        assert!(matches!(error, DecodeError::Usage(_)));
+    }
+}
